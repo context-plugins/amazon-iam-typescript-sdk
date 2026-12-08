@@ -1,0 +1,25 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { enabledFeatureSchema, type EnabledFeature } from "./enabled-feature.js";
+
+export type EnableOrganizationsRootSessionsResponse = {
+  /** The unique identifier (ID) of an organization. */
+  organizationId?: string;
+  /** The features you have enabled for centralized root access. */
+  enabledFeatures?: EnabledFeature[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const enableOrganizationsRootSessionsResponseSchema: Schema<EnableOrganizationsRootSessionsResponse> =
+  s.object<EnableOrganizationsRootSessionsResponse>(
+    {
+      organizationId: s.optional(s.string()),
+      enabledFeatures: s.optional(s.array(s.lazy(() => enabledFeatureSchema))),
+      _keysMap: {
+        organizationId: "OrganizationId",
+        enabledFeatures: "EnabledFeatures",
+      },
+    },
+    { additionalProperties: s.json() },
+  );

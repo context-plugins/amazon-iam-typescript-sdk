@@ -1,0 +1,32 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type UntagServerCertificateRequest = {
+  /**
+   * The name of the IAM server certificate from which you want to remove tags. This parameter
+   * allows (through its regex pattern) a string of characters consisting of upper and lowercase
+   * alphanumeric characters with no spaces. You can also include any of the following characters:
+   * _+=,.@-
+   */
+  serverCertificateName: string;
+  /**
+   * A list of key names as a simple array of strings. The tags with matching keys are removed from
+   * the specified IAM server certificate.
+   */
+  tagKeys: string[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const untagServerCertificateRequestSchema: Schema<UntagServerCertificateRequest> =
+  s.object<UntagServerCertificateRequest>(
+    {
+      serverCertificateName: s.string(),
+      tagKeys: s.array(s.string()),
+      _keysMap: {
+        serverCertificateName: "ServerCertificateName",
+        tagKeys: "TagKeys",
+      },
+    },
+    { additionalProperties: s.json() },
+  );
